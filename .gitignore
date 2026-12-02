@@ -1,0 +1,11 @@
+# Bağımlılıklar
+node_modules/
+
+# Editör ayarları
+.vscode/
+.idea/
+
+# İşletim sistemi dosyaları
+Thumbs.db
+Desktop.ini
+.DS_Store
