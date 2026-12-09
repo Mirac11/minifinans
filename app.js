@@ -495,4 +495,6 @@ async function raporYukle() {
 
 // ---------------- Başlangıç ----------------
 
-ortakVerileriYukle().then(() => sayfaAc("hesaplar"));
+// Adreste #rapor gibi bir sayfa adı varsa doğrudan o sayfa açılır
+const ilkSayfa = location.hash.slice(1);
+ortakVerileriYukle().then(() => sayfaAc(sayfaYukleyiciler[ilkSayfa] ? ilkSayfa : "hesaplar"));
