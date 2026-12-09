@@ -1,183 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 690" width="1130" height="690" font-family="Segoe UI, Arial, sans-serif">
-<rect width="1130" height="690" fill="#ffffff"/>
-<text x="565" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Mini Finans Yönetim Sistemi — ER Diyagramı</text>
-<path d="M300,116 C360,116 360,244 420,244" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 650" width="1130" height="650" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1130" height="650" fill="#ffffff"/>
+<text x="565" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Mini Finans Yönetim Sistemi — ER Diyagramı</text>
+<path d="M300,116 C360,116 360,200 420,200" fill="none" stroke="#0f766e" stroke-width="1.6"/>
 <text x="308" y="111" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">1</text>
-<text x="412" y="239" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">N</text>
-<path d="M300,426 C360,426 360,292 420,292" fill="none" stroke="#0f766e" stroke-width="1.6"/>
-<text x="308" y="421" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">1</text>
-<text x="412" y="287" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">N</text>
-<path d="M810,86 C750,86 750,268 690,268" fill="none" stroke="#0f766e" stroke-width="1.6"/>
-<text x="802" y="81" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">1</text>
-<text x="698" y="263" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">N</text>
-<path d="M1080,86 C1135,86 1135,448 1080,448" fill="none" stroke="#0f766e" stroke-width="1.6"/>
-<text x="1088" y="81" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">1</text>
-<text x="1088" y="443" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">N</text>
-<path d="M690,196 C750,196 750,568 810,568" fill="none" stroke="#0f766e" stroke-width="1.6"/>
-<text x="698" y="191" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">1</text>
-<text x="802" y="563" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">0..1</text>
+<text x="412" y="195" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">N</text>
+<path d="M300,396 C360,396 360,248 420,248" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<text x="308" y="391" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">1</text>
+<text x="412" y="243" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">N</text>
+<path d="M810,106 C750,106 750,224 690,224" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<text x="802" y="101" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">1</text>
+<text x="698" y="219" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">N</text>
+<path d="M1080,106 C1135,106 1135,424 1080,424" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<text x="1088" y="101" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">1</text>
+<text x="1088" y="419" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">N</text>
 <g>
-<rect x="30" y="70" width="270" height="208" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="30" y="70" width="270" height="184" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
 <path d="M30,78 a8,8 0 0 1 8,-8 h254 a8,8 0 0 1 8,8 v26 h-270 z" fill="#0f766e"/>
 <text x="42" y="92" font-size="14" font-weight="700" fill="#ffffff">hesaplar</text>
 <text x="40" y="120" font-size="10" font-weight="700" fill="#b45309">PK</text>
 <text x="66" y="120" font-size="12.5" fill="#1f2937" font-weight="700">id</text>
 <text x="290" y="120" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
 <line x1="30" y1="128" x2="300" y2="128" stroke="#eef2f7"/>
-<text x="40" y="144" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="66" y="144" font-size="12.5" fill="#1f2937">kullanici_id</text>
-<text x="290" y="144" text-anchor="end" font-size="11.5" fill="#64748b">uuid</text>
+<text x="66" y="144" font-size="12.5" fill="#1f2937">ad</text>
+<text x="290" y="144" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
 <line x1="30" y1="152" x2="300" y2="152" stroke="#eef2f7"/>
-<text x="66" y="168" font-size="12.5" fill="#1f2937">ad</text>
+<text x="66" y="168" font-size="12.5" fill="#1f2937">tur</text>
 <text x="290" y="168" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
 <line x1="30" y1="176" x2="300" y2="176" stroke="#eef2f7"/>
-<text x="66" y="192" font-size="12.5" fill="#1f2937">tur</text>
+<text x="66" y="192" font-size="12.5" fill="#1f2937">banka_adi</text>
 <text x="290" y="192" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
 <line x1="30" y1="200" x2="300" y2="200" stroke="#eef2f7"/>
-<text x="66" y="216" font-size="12.5" fill="#1f2937">banka_adi</text>
-<text x="290" y="216" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<text x="66" y="216" font-size="12.5" fill="#1f2937">acilis_bakiyesi</text>
+<text x="290" y="216" text-anchor="end" font-size="11.5" fill="#64748b">numeric(18,2)</text>
 <line x1="30" y1="224" x2="300" y2="224" stroke="#eef2f7"/>
-<text x="66" y="240" font-size="12.5" fill="#1f2937">acilis_bakiyesi</text>
-<text x="290" y="240" text-anchor="end" font-size="11.5" fill="#64748b">numeric(18,2)</text>
-<line x1="30" y1="248" x2="300" y2="248" stroke="#eef2f7"/>
-<text x="66" y="264" font-size="12.5" fill="#1f2937">olusturma_tarihi</text>
-<text x="290" y="264" text-anchor="end" font-size="11.5" fill="#64748b">timestamptz</text>
+<text x="66" y="240" font-size="12.5" fill="#1f2937">olusturma_tarihi</text>
+<text x="290" y="240" text-anchor="end" font-size="11.5" fill="#64748b">timestamptz</text>
 </g>
 <g>
-<rect x="30" y="380" width="270" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-<path d="M30,388 a8,8 0 0 1 8,-8 h254 a8,8 0 0 1 8,8 v26 h-270 z" fill="#0f766e"/>
-<text x="42" y="402" font-size="14" font-weight="700" fill="#ffffff">kategoriler</text>
-<text x="40" y="430" font-size="10" font-weight="700" fill="#b45309">PK</text>
-<text x="66" y="430" font-size="12.5" fill="#1f2937" font-weight="700">id</text>
-<text x="290" y="430" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
-<line x1="30" y1="438" x2="300" y2="438" stroke="#eef2f7"/>
-<text x="66" y="454" font-size="12.5" fill="#1f2937">ad</text>
-<text x="290" y="454" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
-<line x1="30" y1="462" x2="300" y2="462" stroke="#eef2f7"/>
-<text x="66" y="478" font-size="12.5" fill="#1f2937">tur</text>
-<text x="290" y="478" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<rect x="30" y="350" width="270" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M30,358 a8,8 0 0 1 8,-8 h254 a8,8 0 0 1 8,8 v26 h-270 z" fill="#0f766e"/>
+<text x="42" y="372" font-size="14" font-weight="700" fill="#ffffff">kategoriler</text>
+<text x="40" y="400" font-size="10" font-weight="700" fill="#b45309">PK</text>
+<text x="66" y="400" font-size="12.5" fill="#1f2937" font-weight="700">id</text>
+<text x="290" y="400" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
+<line x1="30" y1="408" x2="300" y2="408" stroke="#eef2f7"/>
+<text x="66" y="424" font-size="12.5" fill="#1f2937">ad</text>
+<text x="290" y="424" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<line x1="30" y1="432" x2="300" y2="432" stroke="#eef2f7"/>
+<text x="66" y="448" font-size="12.5" fill="#1f2937">tur</text>
+<text x="290" y="448" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
 </g>
 <g>
-<rect x="420" y="150" width="270" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-<path d="M420,158 a8,8 0 0 1 8,-8 h254 a8,8 0 0 1 8,8 v26 h-270 z" fill="#0f766e"/>
-<text x="432" y="172" font-size="14" font-weight="700" fill="#ffffff">hareketler</text>
-<text x="430" y="200" font-size="10" font-weight="700" fill="#b45309">PK</text>
-<text x="456" y="200" font-size="12.5" fill="#1f2937" font-weight="700">id</text>
-<text x="680" y="200" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
-<line x1="420" y1="208" x2="690" y2="208" stroke="#eef2f7"/>
-<text x="430" y="224" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="456" y="224" font-size="12.5" fill="#1f2937">kullanici_id</text>
-<text x="680" y="224" text-anchor="end" font-size="11.5" fill="#64748b">uuid</text>
-<line x1="420" y1="232" x2="690" y2="232" stroke="#eef2f7"/>
-<text x="430" y="248" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="456" y="248" font-size="12.5" fill="#1f2937">hesap_id</text>
-<text x="680" y="248" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
-<line x1="420" y1="256" x2="690" y2="256" stroke="#eef2f7"/>
-<text x="430" y="272" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="456" y="272" font-size="12.5" fill="#1f2937">cari_id</text>
-<text x="680" y="272" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
-<line x1="420" y1="280" x2="690" y2="280" stroke="#eef2f7"/>
-<text x="430" y="296" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="456" y="296" font-size="12.5" fill="#1f2937">kategori_id</text>
-<text x="680" y="296" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
-<line x1="420" y1="304" x2="690" y2="304" stroke="#eef2f7"/>
-<text x="456" y="320" font-size="12.5" fill="#1f2937">tarih</text>
-<text x="680" y="320" text-anchor="end" font-size="11.5" fill="#64748b">date</text>
-<line x1="420" y1="328" x2="690" y2="328" stroke="#eef2f7"/>
-<text x="456" y="344" font-size="12.5" fill="#1f2937">yon</text>
-<text x="680" y="344" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
-<line x1="420" y1="352" x2="690" y2="352" stroke="#eef2f7"/>
-<text x="456" y="368" font-size="12.5" fill="#1f2937">tutar</text>
-<text x="680" y="368" text-anchor="end" font-size="11.5" fill="#64748b">numeric(18,2)</text>
-<line x1="420" y1="376" x2="690" y2="376" stroke="#eef2f7"/>
-<text x="456" y="392" font-size="12.5" fill="#1f2937">aciklama</text>
-<text x="680" y="392" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
-<line x1="420" y1="400" x2="690" y2="400" stroke="#eef2f7"/>
-<text x="456" y="416" font-size="12.5" fill="#1f2937">olusturma_tarihi</text>
-<text x="680" y="416" text-anchor="end" font-size="11.5" fill="#64748b">timestamptz</text>
+<rect x="420" y="130" width="270" height="256" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M420,138 a8,8 0 0 1 8,-8 h254 a8,8 0 0 1 8,8 v26 h-270 z" fill="#0f766e"/>
+<text x="432" y="152" font-size="14" font-weight="700" fill="#ffffff">hareketler</text>
+<text x="430" y="180" font-size="10" font-weight="700" fill="#b45309">PK</text>
+<text x="456" y="180" font-size="12.5" fill="#1f2937" font-weight="700">id</text>
+<text x="680" y="180" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
+<line x1="420" y1="188" x2="690" y2="188" stroke="#eef2f7"/>
+<text x="430" y="204" font-size="10" font-weight="700" fill="#64748b">FK</text>
+<text x="456" y="204" font-size="12.5" fill="#1f2937">hesap_id</text>
+<text x="680" y="204" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
+<line x1="420" y1="212" x2="690" y2="212" stroke="#eef2f7"/>
+<text x="430" y="228" font-size="10" font-weight="700" fill="#64748b">FK</text>
+<text x="456" y="228" font-size="12.5" fill="#1f2937">cari_id</text>
+<text x="680" y="228" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
+<line x1="420" y1="236" x2="690" y2="236" stroke="#eef2f7"/>
+<text x="430" y="252" font-size="10" font-weight="700" fill="#64748b">FK</text>
+<text x="456" y="252" font-size="12.5" fill="#1f2937">kategori_id</text>
+<text x="680" y="252" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
+<line x1="420" y1="260" x2="690" y2="260" stroke="#eef2f7"/>
+<text x="456" y="276" font-size="12.5" fill="#1f2937">tarih</text>
+<text x="680" y="276" text-anchor="end" font-size="11.5" fill="#64748b">date</text>
+<line x1="420" y1="284" x2="690" y2="284" stroke="#eef2f7"/>
+<text x="456" y="300" font-size="12.5" fill="#1f2937">yon</text>
+<text x="680" y="300" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<line x1="420" y1="308" x2="690" y2="308" stroke="#eef2f7"/>
+<text x="456" y="324" font-size="12.5" fill="#1f2937">tutar</text>
+<text x="680" y="324" text-anchor="end" font-size="11.5" fill="#64748b">numeric(18,2)</text>
+<line x1="420" y1="332" x2="690" y2="332" stroke="#eef2f7"/>
+<text x="456" y="348" font-size="12.5" fill="#1f2937">aciklama</text>
+<text x="680" y="348" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<line x1="420" y1="356" x2="690" y2="356" stroke="#eef2f7"/>
+<text x="456" y="372" font-size="12.5" fill="#1f2937">olusturma_tarihi</text>
+<text x="680" y="372" text-anchor="end" font-size="11.5" fill="#64748b">timestamptz</text>
 </g>
 <g>
-<rect x="810" y="40" width="270" height="208" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-<path d="M810,48 a8,8 0 0 1 8,-8 h254 a8,8 0 0 1 8,8 v26 h-270 z" fill="#0f766e"/>
-<text x="822" y="62" font-size="14" font-weight="700" fill="#ffffff">cariler</text>
-<text x="820" y="90" font-size="10" font-weight="700" fill="#b45309">PK</text>
-<text x="846" y="90" font-size="12.5" fill="#1f2937" font-weight="700">id</text>
-<text x="1070" y="90" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
-<line x1="810" y1="98" x2="1080" y2="98" stroke="#eef2f7"/>
-<text x="820" y="114" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="846" y="114" font-size="12.5" fill="#1f2937">kullanici_id</text>
-<text x="1070" y="114" text-anchor="end" font-size="11.5" fill="#64748b">uuid</text>
-<line x1="810" y1="122" x2="1080" y2="122" stroke="#eef2f7"/>
-<text x="846" y="138" font-size="12.5" fill="#1f2937">ad</text>
-<text x="1070" y="138" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
-<line x1="810" y1="146" x2="1080" y2="146" stroke="#eef2f7"/>
-<text x="846" y="162" font-size="12.5" fill="#1f2937">tur</text>
-<text x="1070" y="162" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
-<line x1="810" y1="170" x2="1080" y2="170" stroke="#eef2f7"/>
-<text x="846" y="186" font-size="12.5" fill="#1f2937">telefon</text>
-<text x="1070" y="186" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
-<line x1="810" y1="194" x2="1080" y2="194" stroke="#eef2f7"/>
-<text x="846" y="210" font-size="12.5" fill="#1f2937">eposta</text>
-<text x="1070" y="210" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
-<line x1="810" y1="218" x2="1080" y2="218" stroke="#eef2f7"/>
-<text x="846" y="234" font-size="12.5" fill="#1f2937">olusturma_tarihi</text>
-<text x="1070" y="234" text-anchor="end" font-size="11.5" fill="#64748b">timestamptz</text>
+<rect x="810" y="60" width="270" height="184" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M810,68 a8,8 0 0 1 8,-8 h254 a8,8 0 0 1 8,8 v26 h-270 z" fill="#0f766e"/>
+<text x="822" y="82" font-size="14" font-weight="700" fill="#ffffff">cariler</text>
+<text x="820" y="110" font-size="10" font-weight="700" fill="#b45309">PK</text>
+<text x="846" y="110" font-size="12.5" fill="#1f2937" font-weight="700">id</text>
+<text x="1070" y="110" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
+<line x1="810" y1="118" x2="1080" y2="118" stroke="#eef2f7"/>
+<text x="846" y="134" font-size="12.5" fill="#1f2937">ad</text>
+<text x="1070" y="134" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<line x1="810" y1="142" x2="1080" y2="142" stroke="#eef2f7"/>
+<text x="846" y="158" font-size="12.5" fill="#1f2937">tur</text>
+<text x="1070" y="158" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<line x1="810" y1="166" x2="1080" y2="166" stroke="#eef2f7"/>
+<text x="846" y="182" font-size="12.5" fill="#1f2937">telefon</text>
+<text x="1070" y="182" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<line x1="810" y1="190" x2="1080" y2="190" stroke="#eef2f7"/>
+<text x="846" y="206" font-size="12.5" fill="#1f2937">eposta</text>
+<text x="1070" y="206" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<line x1="810" y1="214" x2="1080" y2="214" stroke="#eef2f7"/>
+<text x="846" y="230" font-size="12.5" fill="#1f2937">olusturma_tarihi</text>
+<text x="1070" y="230" text-anchor="end" font-size="11.5" fill="#64748b">timestamptz</text>
 </g>
 <g>
-<rect x="810" y="330" width="270" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="810" y="330" width="270" height="232" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
 <path d="M810,338 a8,8 0 0 1 8,-8 h254 a8,8 0 0 1 8,8 v26 h-270 z" fill="#0f766e"/>
 <text x="822" y="352" font-size="14" font-weight="700" fill="#ffffff">planlar</text>
 <text x="820" y="380" font-size="10" font-weight="700" fill="#b45309">PK</text>
 <text x="846" y="380" font-size="12.5" fill="#1f2937" font-weight="700">id</text>
 <text x="1070" y="380" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
 <line x1="810" y1="388" x2="1080" y2="388" stroke="#eef2f7"/>
-<text x="820" y="404" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="846" y="404" font-size="12.5" fill="#1f2937">kullanici_id</text>
-<text x="1070" y="404" text-anchor="end" font-size="11.5" fill="#64748b">uuid</text>
+<text x="846" y="404" font-size="12.5" fill="#1f2937">tur</text>
+<text x="1070" y="404" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
 <line x1="810" y1="412" x2="1080" y2="412" stroke="#eef2f7"/>
-<text x="846" y="428" font-size="12.5" fill="#1f2937">tur</text>
-<text x="1070" y="428" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
+<text x="820" y="428" font-size="10" font-weight="700" fill="#64748b">FK</text>
+<text x="846" y="428" font-size="12.5" fill="#1f2937">cari_id</text>
+<text x="1070" y="428" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
 <line x1="810" y1="436" x2="1080" y2="436" stroke="#eef2f7"/>
-<text x="820" y="452" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="846" y="452" font-size="12.5" fill="#1f2937">cari_id</text>
-<text x="1070" y="452" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
+<text x="846" y="452" font-size="12.5" fill="#1f2937">vade_tarihi</text>
+<text x="1070" y="452" text-anchor="end" font-size="11.5" fill="#64748b">date</text>
 <line x1="810" y1="460" x2="1080" y2="460" stroke="#eef2f7"/>
-<text x="846" y="476" font-size="12.5" fill="#1f2937">vade_tarihi</text>
-<text x="1070" y="476" text-anchor="end" font-size="11.5" fill="#64748b">date</text>
+<text x="846" y="476" font-size="12.5" fill="#1f2937">tutar</text>
+<text x="1070" y="476" text-anchor="end" font-size="11.5" fill="#64748b">numeric(18,2)</text>
 <line x1="810" y1="484" x2="1080" y2="484" stroke="#eef2f7"/>
-<text x="846" y="500" font-size="12.5" fill="#1f2937">tutar</text>
-<text x="1070" y="500" text-anchor="end" font-size="11.5" fill="#64748b">numeric(18,2)</text>
+<text x="846" y="500" font-size="12.5" fill="#1f2937">aciklama</text>
+<text x="1070" y="500" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
 <line x1="810" y1="508" x2="1080" y2="508" stroke="#eef2f7"/>
-<text x="846" y="524" font-size="12.5" fill="#1f2937">aciklama</text>
+<text x="846" y="524" font-size="12.5" fill="#1f2937">durum</text>
 <text x="1070" y="524" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
 <line x1="810" y1="532" x2="1080" y2="532" stroke="#eef2f7"/>
-<text x="846" y="548" font-size="12.5" fill="#1f2937">durum</text>
-<text x="1070" y="548" text-anchor="end" font-size="11.5" fill="#64748b">text</text>
-<line x1="810" y1="556" x2="1080" y2="556" stroke="#eef2f7"/>
-<text x="820" y="572" font-size="10" font-weight="700" fill="#64748b">FK</text>
-<text x="846" y="572" font-size="12.5" fill="#1f2937">hareket_id</text>
-<text x="1070" y="572" text-anchor="end" font-size="11.5" fill="#64748b">bigint</text>
-<line x1="810" y1="580" x2="1080" y2="580" stroke="#eef2f7"/>
-<text x="846" y="596" font-size="12.5" fill="#1f2937">olusturma_tarihi</text>
-<text x="1070" y="596" text-anchor="end" font-size="11.5" fill="#64748b">timestamptz</text>
+<text x="846" y="548" font-size="12.5" fill="#1f2937">olusturma_tarihi</text>
+<text x="1070" y="548" text-anchor="end" font-size="11.5" fill="#64748b">timestamptz</text>
 </g>
-<g>
-<rect x="420" y="450" width="270" height="64" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>
-<text x="432" y="472" font-size="13" font-weight="700" fill="#334155">auth.users (Supabase Auth)</text>
-<text x="432" y="492" font-size="11.5" fill="#64748b">hesaplar, cariler, hareketler, planlar</text>
-<text x="432" y="507" font-size="11.5" fill="#64748b">tablolarındaki kullanici_id → auth.users.id</text>
-</g>
-<g font-size="11.5" fill="#475569">
-<text x="30" y="560" font-weight="700">Görünümler (VIEW):</text>
-<text x="160" y="560">hesap_bakiyeleri, cari_bakiyeleri, aylik_ozet</text>
-<text x="30" y="580" font-weight="700">Fonksiyonlar:</text>
-<text x="160" y="580">plan_tamamla(plan, hesap, tarih), ornek_veri_yukle()</text>
-<text x="30" y="600" font-weight="700">Tetikleyici:</text>
-<text x="160" y="600">hareket_silinince_plani_ac (BEFORE DELETE ON hareketler)</text>
-<text x="30" y="620" font-weight="700">Güvenlik:</text>
-<text x="160" y="620">Tüm tablolarda RLS açık — kullanici_id = auth.uid()</text>
-<text x="30" y="650" fill="#b45309" font-weight="700">PK</text><text x="52" y="650">birincil anahtar</text>
-<text x="160" y="650" fill="#64748b" font-weight="700">FK</text><text x="182" y="650">yabancı anahtar</text>
-<text x="300" y="650">1 — N : bire çok ilişki</text>
+<g font-size="12" fill="#475569">
+<text x="30" y="560" font-weight="700">View'lar:</text>
+<text x="140" y="560">hesap_bakiyeleri, cari_bakiyeleri, aylik_ozet</text>
+<text x="30" y="582" font-weight="700">CHECK kuralları:</text>
+<text x="140" y="582">tutar &gt; 0, tur / yon / durum değerleri</text>
+<text x="30" y="604" font-weight="700">RLS:</text>
+<text x="140" y="604">Herkes okuyabilir; ekleme, güncelleme, silme sadece giriş yapan kullanıcılar</text>
+<text x="30" y="634" fill="#b45309" font-weight="700">PK</text><text x="52" y="634">birincil anahtar</text>
+<text x="160" y="634" fill="#64748b" font-weight="700">FK</text><text x="182" y="634">yabancı anahtar</text>
+<text x="300" y="634">1 — N : bire çok ilişki</text>
 </g>
 </svg>

@@ -7,77 +7,27 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- ============ GİRİŞ / KAYIT EKRANI ============ -->
-  <div id="giris-ekrani" class="giris-ekrani" hidden>
-    <div class="giris-kart">
-      <div class="logo"><span class="logo-isaret">₺</span> Mini Finans</div>
-      <p class="alt-yazi">Kasa, banka, cari ve ödeme planı takibi</p>
-
-      <div class="sekme-grup">
-        <button type="button" class="sekme aktif" data-mod="giris">Giriş Yap</button>
-        <button type="button" class="sekme" data-mod="kayit">Kayıt Ol</button>
-      </div>
-
-      <form id="giris-form" class="form">
-        <label>E-posta <input type="email" name="eposta" required autocomplete="email"></label>
-        <label>Şifre <input type="password" name="sifre" required minlength="6" autocomplete="current-password"></label>
-        <button type="submit" class="btn btn-ana" id="giris-buton">Giriş Yap</button>
-      </form>
-      <p id="giris-mesaj" class="mesaj"></p>
-    </div>
-  </div>
-
-  <!-- ============ UYGULAMA ============ -->
-  <div id="uygulama" class="uygulama" hidden>
+  <div class="uygulama">
     <aside class="yan-menu">
       <div class="logo"><span class="logo-isaret">₺</span> Mini Finans</div>
       <nav>
-        <button class="menu-oge aktif" data-sayfa="panel">Panel</button>
-        <button class="menu-oge" data-sayfa="hesaplar">Hesaplar</button>
+        <button class="menu-oge aktif" data-sayfa="hesaplar">Hesaplar</button>
         <button class="menu-oge" data-sayfa="cariler">Cariler</button>
         <button class="menu-oge" data-sayfa="hareketler">Hareketler</button>
         <button class="menu-oge" data-sayfa="planlar">Ödeme / Tahsilat Planı</button>
-        <button class="menu-oge" data-sayfa="raporlar">Aylık Rapor</button>
+        <button class="menu-oge" data-sayfa="rapor">Aylık Rapor</button>
       </nav>
       <div class="kullanici">
-        <span id="kullanici-eposta"></span>
-        <button id="cikis-buton" class="btn btn-ince">Çıkış</button>
+        <span id="kullanici-eposta">Giriş yapılmadı</span>
+        <button id="giris-ac" class="btn btn-ince">Giriş Yap / Kayıt Ol</button>
+        <button id="cikis" class="btn btn-ince" hidden>Çıkış</button>
       </div>
     </aside>
 
     <main class="icerik">
 
-      <!-- PANEL -->
-      <section id="sayfa-panel" class="sayfa">
-        <h1>Panel</h1>
-        <div id="ornek-veri-kutu" class="bos-kutu" hidden>
-          <p>Henüz hiç hesabınız yok. Denemek için örnek veri yükleyebilir ya da <b>Hesaplar</b> sayfasından kendi hesabınızı ekleyebilirsiniz.</p>
-          <button id="ornek-veri-buton" class="btn btn-ana">Örnek veri yükle</button>
-        </div>
-        <div class="kartlar">
-          <div class="kart"><span>Toplam Bakiye</span><strong id="k-bakiye">—</strong></div>
-          <div class="kart"><span>Bu Ay Giriş</span><strong id="k-giris" class="pozitif">—</strong></div>
-          <div class="kart"><span>Bu Ay Çıkış</span><strong id="k-cikis" class="negatif">—</strong></div>
-          <div class="kart"><span>Bekleyen Tahsilat</span><strong id="k-alacak">—</strong></div>
-          <div class="kart"><span>Bekleyen Ödeme</span><strong id="k-borc">—</strong></div>
-        </div>
-        <div class="iki-kolon">
-          <div class="panel-kutu">
-            <h2>Geciken ve yaklaşan (7 gün) planlar</h2>
-            <table><thead><tr><th>Vade</th><th>Cari</th><th>Tür</th><th class="sag">Tutar</th></tr></thead>
-              <tbody id="panel-planlar"></tbody></table>
-          </div>
-          <div class="panel-kutu">
-            <h2>Hesap bakiyeleri</h2>
-            <table><thead><tr><th>Hesap</th><th>Tür</th><th class="sag">Bakiye</th></tr></thead>
-              <tbody id="panel-hesaplar"></tbody></table>
-          </div>
-        </div>
-      </section>
-
       <!-- HESAPLAR -->
-      <section id="sayfa-hesaplar" class="sayfa" hidden>
+      <section id="sayfa-hesaplar" class="sayfa">
         <h1>Hesaplar</h1>
         <form id="hesap-form" class="form satir-form">
           <label>Hesap adı <input name="ad" required placeholder="ör. Merkez Kasa"></label>
@@ -94,8 +44,10 @@
             <button type="button" class="btn btn-ince iptal" hidden>Vazgeç</button>
           </div>
         </form>
-        <table><thead><tr><th>Hesap</th><th>Tür</th><th>Banka</th><th class="sag">Açılış</th><th class="sag">Giriş</th><th class="sag">Çıkış</th><th class="sag">Bakiye</th><th></th></tr></thead>
-          <tbody id="hesap-liste"></tbody></table>
+        <table>
+          <thead><tr><th>Hesap</th><th>Tür</th><th>Banka</th><th class="sag">Açılış</th><th class="sag">Giriş</th><th class="sag">Çıkış</th><th class="sag">Bakiye</th><th></th></tr></thead>
+          <tbody id="hesap-liste"></tbody>
+        </table>
       </section>
 
       <!-- CARİLER -->
@@ -116,8 +68,10 @@
             <button type="button" class="btn btn-ince iptal" hidden>Vazgeç</button>
           </div>
         </form>
-        <table><thead><tr><th>Cari</th><th>Tür</th><th>Telefon</th><th>E-posta</th><th class="sag">Bekleyen Alacak</th><th class="sag">Bekleyen Borç</th><th class="sag">Net</th><th></th></tr></thead>
-          <tbody id="cari-liste"></tbody></table>
+        <table>
+          <thead><tr><th>Cari</th><th>Tür</th><th>Telefon</th><th>E-posta</th><th class="sag">Bekleyen Alacak</th><th class="sag">Bekleyen Borç</th><th></th></tr></thead>
+          <tbody id="cari-liste"></tbody>
+        </table>
       </section>
 
       <!-- HAREKETLER -->
@@ -143,8 +97,10 @@
         <div class="filtre">
           <label>Hesaba göre filtrele <select id="hareket-filtre"></select></label>
         </div>
-        <table><thead><tr><th>Tarih</th><th>Hesap</th><th>Kategori</th><th>Cari</th><th>Açıklama</th><th class="sag">Tutar</th><th></th></tr></thead>
-          <tbody id="hareket-liste"></tbody></table>
+        <table>
+          <thead><tr><th>Tarih</th><th>Hesap</th><th>Kategori</th><th>Cari</th><th>Açıklama</th><th class="sag">Tutar</th><th></th></tr></thead>
+          <tbody id="hareket-liste"></tbody>
+        </table>
       </section>
 
       <!-- PLANLAR -->
@@ -174,39 +130,44 @@
             </select>
           </label>
         </div>
-        <table><thead><tr><th>Vade</th><th>Cari</th><th>Tür</th><th>Açıklama</th><th>Durum</th><th class="sag">Tutar</th><th></th></tr></thead>
-          <tbody id="plan-liste"></tbody></table>
+        <table>
+          <thead><tr><th>Vade</th><th>Cari</th><th>Tür</th><th>Açıklama</th><th>Durum</th><th class="sag">Tutar</th><th></th></tr></thead>
+          <tbody id="plan-liste"></tbody>
+        </table>
       </section>
 
-      <!-- RAPORLAR -->
-      <section id="sayfa-raporlar" class="sayfa" hidden>
+      <!-- AYLIK RAPOR -->
+      <section id="sayfa-rapor" class="sayfa" hidden>
         <h1>Aylık Rapor</h1>
-        <div id="rapor-grafik" class="grafik"></div>
-        <table><thead><tr><th>Ay</th><th class="sag">Hareket</th><th class="sag">Giriş</th><th class="sag">Çıkış</th><th class="sag">Net</th></tr></thead>
-          <tbody id="rapor-liste"></tbody></table>
+        <p class="aciklama-yazi">Bu ekran veritabanındaki <b>aylik_ozet</b> View'ından beslenir.</p>
+        <table>
+          <thead><tr><th>Ay</th><th class="sag">Hareket</th><th class="sag">Giriş</th><th class="sag">Çıkış</th><th class="sag">Net</th></tr></thead>
+          <tbody id="rapor-liste"></tbody>
+        </table>
       </section>
 
     </main>
   </div>
 
-  <!-- Plan tamamlama penceresi -->
-  <dialog id="tamamla-dialog">
-    <form id="tamamla-form" class="form" method="dialog">
-      <h2>Planı tamamla</h2>
-      <p id="tamamla-bilgi"></p>
-      <label>Hangi hesaptan / hesaba? <select name="hesap_id" required></select></label>
-      <label>İşlem tarihi <input name="tarih" type="date" required></label>
+  <!-- Giriş / kayıt penceresi -->
+  <dialog id="giris-dialog">
+    <form id="giris-form" class="form">
+      <h2>Giriş Yap</h2>
+      <p class="aciklama-yazi">Verileri herkes görebilir. Ekleme, düzenleme ve silme için giriş gerekir.</p>
+      <label>E-posta <input type="email" name="eposta" required autocomplete="email"></label>
+      <label>Şifre <input type="password" name="sifre" required minlength="6" autocomplete="current-password"></label>
       <div class="form-butonlar">
-        <button type="submit" class="btn btn-ana" value="tamam">Tamamla</button>
-        <button type="button" class="btn btn-ince" id="tamamla-iptal">Vazgeç</button>
+        <button type="submit" class="btn btn-ana" value="giris">Giriş Yap</button>
+        <button type="submit" class="btn" value="kayit">Kayıt Ol</button>
+        <button type="button" class="btn btn-ince" id="giris-kapat">Vazgeç</button>
       </div>
+      <p id="giris-mesaj" class="mesaj"></p>
     </form>
   </dialog>
 
   <div id="bildirim" class="bildirim" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
-  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

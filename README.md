@@ -1,117 +1,62 @@
 # Mini Finans Yönetim Sistemi
 
-Küçük işletmeler için basit bir finans takip uygulaması. Kasa ve banka hesaplarındaki para giriş-çıkışları, müşteri/tedarikçi (cari) kayıtları ve ileri tarihli ödeme/tahsilat planları takip edilir.
+Küçük işletmeler için basit bir finans takip uygulaması: kasa ve banka hesapları, para giriş/çıkış hareketleri, müşteri/tedarikçi (cari) kayıtları ve ileri tarihli ödeme/tahsilat planları.
 
+- **Canlı uygulama:** _(yayınlanınca eklenecek)_
 - **Veritabanı:** Supabase (PostgreSQL)
-- **Arayüz:** HTML, CSS, JavaScript (supabase-js kütüphanesi)
-- **Proje yönetimi:** Jira (Scrum, haftalık sprintler)
+- **Arayüz:** HTML, CSS, JavaScript (supabase-js)
+- **Proje yönetimi:** Jira (Scrum, 4 haftalık sprint)
 
 ## Özellikler
 
-- E-posta ve şifre ile kayıt olma / giriş yapma (Supabase Auth)
-- Kasa ve banka hesapları, güncel bakiyeler
-- Cariler (müşteri, tedarikçi) ve bekleyen alacak/borç durumları
-- Para giriş/çıkış hareketleri (kategori, cari, hesap ile)
-- Ödeme ve tahsilat planı, vadesi geçenlerin işaretlenmesi, tek tuşla tamamlama
-- Panel: toplam bakiye, bu ayın giriş/çıkışı, yaklaşan ödemeler
-- Aylık rapor ve grafik
+- Listeleme: hesaplar, cariler, hareketler, ödeme/tahsilat planı
+- Ekleme formları
+- Güncelleme (hesap, cari, planı "tamamlandı" yapma) ve silme
+- View'dan beslenen ekranlar: hesap bakiyeleri, cari bakiyeleri, aylık rapor
+- Kullanıcı girişi (Supabase Auth): verileri herkes görebilir, değişiklik için giriş gerekir
 
 ## Veritabanı
 
+![ER diyagramı](docs/er-diyagrami.svg)
+
 | Tablo | Açıklama |
 |---|---|
-| `kategoriler` | Hareket türleri (Müşteri Tahsilatı, Kira, Maaş...). Ortak tablo. |
+| `kategoriler` | Hareket türleri (Müşteri Tahsilatı, Kira, Maaş...) |
 | `hesaplar` | Kasa ve banka hesapları |
 | `cariler` | Müşteriler ve tedarikçiler |
 | `hareketler` | Hesaplara giren/çıkan para |
 | `planlar` | İleri tarihli tahsilat ve ödemeler |
 
-```mermaid
-erDiagram
-    KULLANICI ||--o{ HESAPLAR : sahip
-    KULLANICI ||--o{ CARILER : sahip
-    KULLANICI ||--o{ HAREKETLER : sahip
-    KULLANICI ||--o{ PLANLAR : sahip
-    HESAPLAR ||--o{ HAREKETLER : "hesap_id"
-    CARILER |o--o{ HAREKETLER : "cari_id"
-    KATEGORILER ||--o{ HAREKETLER : "kategori_id"
-    CARILER ||--o{ PLANLAR : "cari_id"
-    HAREKETLER |o--o| PLANLAR : "hareket_id"
+- **View'lar:** `hesap_bakiyeleri`, `cari_bakiyeleri`, `aylik_ozet`
+- **CHECK kuralları:** `tutar > 0`, `tur`, `yon`, `durum` değerleri
+- **RLS:** Tüm tablolarda açık. Herkes okuyabilir; ekleme, güncelleme, silme sadece giriş yapan kullanıcılar.
+- **Örnek veri:** 66 satır (14 kategori, 4 hesap, 8 cari, 30 hareket, 10 plan)
 
-    HESAPLAR {
-        bigint id PK
-        uuid kullanici_id FK
-        text ad
-        text tur "KASA / BANKA"
-        text banka_adi
-        numeric acilis_bakiyesi
-    }
-    CARILER {
-        bigint id PK
-        uuid kullanici_id FK
-        text ad
-        text tur "MUSTERI / TEDARIKCI"
-        text telefon
-        text eposta
-    }
-    KATEGORILER {
-        bigint id PK
-        text ad
-        text tur "GIRIS / CIKIS"
-    }
-    HAREKETLER {
-        bigint id PK
-        uuid kullanici_id FK
-        bigint hesap_id FK
-        bigint cari_id FK
-        bigint kategori_id FK
-        date tarih
-        text yon "GIRIS / CIKIS"
-        numeric tutar "> 0"
-        text aciklama
-    }
-    PLANLAR {
-        bigint id PK
-        uuid kullanici_id FK
-        text tur "TAHSILAT / ODEME"
-        bigint cari_id FK
-        date vade_tarihi
-        numeric tutar "> 0"
-        text durum "BEKLIYOR / TAMAMLANDI"
-        bigint hareket_id FK
-    }
-```
+### SQL dosyaları (`database/`)
 
-**Görünümler (VIEW):** `hesap_bakiyeleri`, `cari_bakiyeleri`, `aylik_ozet`
-**Fonksiyonlar:** `plan_tamamla()` (planı kapatır ve hareketi ekler), `ornek_veri_yukle()`
-**Tetikleyici:** Plandan oluşan hareket silinirse plan tekrar "BEKLIYOR" olur.
-**Güvenlik:** Tüm tablolarda RLS açık; her kullanıcı sadece kendi kayıtlarını görür.
+| Dosya | İçerik |
+|---|---|
+| `01_tablolar.sql` | Tablolar, PK, FK, CHECK |
+| `02_guvenlik.sql` | RLS ve politikalar |
+| `03_viewlar.sql` | View'lar |
+| `04_ornek_veri.sql` | Örnek veri |
+| `05_sorgular.sql` | 8 sorgu: JOIN, GROUP BY + HAVING, CASE, alt sorgu, CTE, ORDER BY + LIMIT |
+| `06_kontroller.sql` | RLS ve CHECK kurallarının denemeleri |
+
+Sorgular ve kontroller Supabase'de **SQL Sorguları** ve **RLS ve CHECK Kontrolleri** notebook'larında da kayıtlı.
 
 ## Kurulum
 
-### 1. Veritabanı
-Supabase panelinde **SQL Editor**'ü açın ve `database` klasöründeki dosyaları sırayla çalıştırın:
+1. Supabase SQL Editor'da `database` klasöründeki `01`–`04` dosyalarını sırayla çalıştırın.
+2. `app.js` dosyasının başındaki `SUPABASE_URL` ve `SUPABASE_KEY` (publishable key) değerlerini kendi projenizinkiyle değiştirin.
+3. `index.html` dosyasını bir web sunucusunda açın (ör. `python -m http.server`) ya da bir statik barındırma servisine yükleyin.
 
-1. `01_tablolar.sql`
-2. `02_guvenlik.sql`
-3. `03_gorunumler_fonksiyonlar.sql`
-4. `04_kategori_verisi.sql`
-
-### 2. Bağlantı bilgileri
-Supabase panelinde **Project Settings → API Keys** bölümünden proje adresini ve *publishable* (anon) anahtarı alıp `web/config.js` dosyasına yazın.
-
-### 3. Çalıştırma
-```
-node sunucu.js
-```
-Tarayıcıda `http://localhost:3000` adresini açın, kayıt olun ve giriş yapın. İlk girişte panelde **Örnek veri yükle** butonu ile deneme verisi eklenebilir.
-
-## Klasör yapısı
+## Dosyalar
 
 ```
-database/   SQL dosyaları (tablolar, güvenlik, görünümler, başlangıç verisi)
-web/        Arayüz (index.html, style.css, app.js, config.js)
-docs/       ER diyagramı (er-diyagrami.svg)
-jira/       Sprint planı ve haftalık raporlar
-sunucu.js   Uygulamayı yerelde açan küçük sunucu
+index.html   Ekranlar
+style.css    Görünüm
+app.js       Supabase bağlantısı ve ekranların kodu
+database/    SQL dosyaları
+docs/        ER diyagramı
 ```
