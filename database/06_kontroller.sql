@@ -46,22 +46,22 @@ from pg_policies
 where schemaname = 'public'
 order by 1, 2;
 
--- C1) Giriş yapmamış kullanıcı (anon) OKUYABİLİR  →  Beklenen: 4
+-- C1) Giriş yapmamış kullanıcı (anon) OKUYAMAZ  →  Beklenen: HATA (permission denied)
 begin;
 set local role anon;
-select count(*) as anon_gorebildigi_hesap from hesaplar;
+select count(*) from hesaplar;
 rollback;
 
--- C2) Giriş yapmamış kullanıcı (anon) EKLEYEMEZ  →  Beklenen: HATA (row-level security)
+-- C2) Giriş yapmamış kullanıcı (anon) EKLEYEMEZ  →  Beklenen: HATA (permission denied)
 begin;
 set local role anon;
 insert into cariler (ad, tur) values ('Yetkisiz Cari', 'MUSTERI');
 rollback;
 
--- C3) Giriş yapmamış kullanıcı (anon) GÜNCELLEYEMEZ  →  Beklenen: 0 satır güncellenir (RLS satırı göstermez)
+-- C3) Giriş yapmış kullanıcı (authenticated) OKUYABİLİR  →  Beklenen: 4
 begin;
-set local role anon;
-update hesaplar set ad = 'Değiştirildi' where id = 1;
+set local role authenticated;
+select count(*) as gorebildigi_hesap from hesaplar;
 rollback;
 
 -- C4) Giriş yapmış kullanıcı (authenticated) EKLEYEBİLİR  →  Beklenen: 1 satır (sonra geri alınır)

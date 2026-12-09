@@ -5,7 +5,7 @@ const SUPABASE_URL = "https://gpvmtldcxgwkpssrjqce.supabase.co";
 const SUPABASE_KEY = "sb_publishable_loC4uLVFpazm89Ns4qKGUg_Crodo9Jd";
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let kullanici = null; // giriş yapan kullanıcı, yoksa null
+let kullaniciId = null; // giriş yapan kullanıcının id'si, yoksa null
 let kategoriler = [];
 let hesaplar = [];
 let cariler = [];
@@ -66,15 +66,8 @@ function hataMesaji(hata) {
   if (m.includes("Password should be")) return "Şifre en az 6 karakter olmalı.";
   if (hata.code === "23503") return "Bu kayda bağlı başka kayıtlar var, önce onları silmelisin.";
   if (hata.code === "23514") return "Girilen değer kurala uymuyor (ör. tutar 0'dan büyük olmalı).";
-  if (hata.code === "42501") return "Bu işlem için giriş yapmalısın.";
+  if (hata.code === "42501") return "Bu işlem için yetkin yok, tekrar giriş yap.";
   return m || "Bir hata oluştu.";
-}
-
-// Ekleme, güncelleme ve silmeden önce çağrılır
-function girisGerekli() {
-  if (kullanici) return false;
-  bildir("Bu işlem için giriş yapmalısın.", true);
-  return true;
 }
 
 function satirYoksa(tbody, kolonSayisi, mesaj) {
@@ -100,16 +93,8 @@ const turAdlari = {
 
 // ---------------- Giriş / Kayıt / Çıkış ----------------
 
-const girisDialog = document.getElementById("giris-dialog");
 const girisForm = document.getElementById("giris-form");
 const girisMesaj = document.getElementById("giris-mesaj");
-
-document.getElementById("giris-ac").addEventListener("click", () => {
-  girisMesaj.textContent = "";
-  girisDialog.showModal();
-});
-document.getElementById("giris-kapat").addEventListener("click", () => girisDialog.close());
-document.getElementById("cikis").addEventListener("click", () => db.auth.signOut());
 
 girisForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -126,17 +111,31 @@ girisForm.addEventListener("submit", async (e) => {
     if (!data.session) return (girisMesaj.textContent = "Kayıt oluşturuldu. E-postana gelen linke tıkla, sonra giriş yap.");
   }
   girisForm.reset();
-  girisDialog.close();
-  bildir("Giriş yapıldı.");
+  girisMesaj.textContent = "";
 });
 
-// Oturum açılınca / kapanınca menüdeki kullanıcı alanını güncelle
+document.getElementById("cikis").addEventListener("click", () => db.auth.signOut());
+
+// Oturum açılınca uygulamayı, kapanınca giriş ekranını göster
 db.auth.onAuthStateChange((olay, oturum) => {
-  kullanici = oturum ? oturum.user : null;
-  document.getElementById("kullanici-eposta").textContent = kullanici ? kullanici.email : "Giriş yapılmadı";
-  document.getElementById("giris-ac").hidden = !!kullanici;
-  document.getElementById("cikis").hidden = !kullanici;
+  setTimeout(() => ekranGuncelle(oturum), 0);
 });
+
+async function ekranGuncelle(oturum) {
+  const yeniId = oturum ? oturum.user.id : null;
+  if (yeniId === kullaniciId) return; // aynı kullanıcı (ör. oturum yenilendi)
+  kullaniciId = yeniId;
+
+  document.getElementById("giris-ekrani").hidden = !!oturum;
+  document.getElementById("uygulama").hidden = !oturum;
+  if (oturum) {
+    document.getElementById("kullanici-eposta").textContent = oturum.user.email;
+    await ortakVerileriYukle();
+    // Adreste #rapor gibi bir sayfa adı varsa doğrudan o sayfa açılır
+    const ilkSayfa = location.hash.slice(1);
+    sayfaAc(sayfaYukleyiciler[ilkSayfa] ? ilkSayfa : "hesaplar");
+  }
+}
 
 // ---------------- Menü ----------------
 
@@ -231,7 +230,6 @@ const hesapForm = document.getElementById("hesap-form");
 
 hesapForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (girisGerekli()) return;
   const veri = formOku(hesapForm);
   veri.acilis_bakiyesi = Number(veri.acilis_bakiyesi || 0);
   if (veri.tur === "KASA") veri.banka_adi = null;
@@ -262,8 +260,7 @@ document.getElementById("hesap-liste").addEventListener("click", async (e) => {
     duzenlemeModu(hesapForm, id);
   }
 
-  if (buton.dataset.islem === "sil") {
-    if (girisGerekli() || !confirm("Bu hesap silinsin mi?")) return;
+  if (buton.dataset.islem === "sil" && confirm("Bu hesap silinsin mi?")) {
     const { error } = await db.from("hesaplar").delete().eq("id", id);
     if (error) return bildir(hataMesaji(error), true);
     bildir("Hesap silindi.");
@@ -298,7 +295,6 @@ const cariForm = document.getElementById("cari-form");
 
 cariForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (girisGerekli()) return;
   const veri = formOku(cariForm);
   const id = cariForm.dataset.id;
   const { error } = id
@@ -326,8 +322,7 @@ document.getElementById("cari-liste").addEventListener("click", async (e) => {
     duzenlemeModu(cariForm, id);
   }
 
-  if (buton.dataset.islem === "sil") {
-    if (girisGerekli() || !confirm("Bu cari silinsin mi?")) return;
+  if (buton.dataset.islem === "sil" && confirm("Bu cari silinsin mi?")) {
     const { error } = await db.from("cariler").delete().eq("id", id);
     if (error) return bildir(hataMesaji(error), true);
     bildir("Cari silindi.");
@@ -372,7 +367,6 @@ document.getElementById("hareket-filtre").addEventListener("change", hareketlerY
 
 document.getElementById("hareket-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (girisGerekli()) return;
   const veri = formOku(e.target);
   veri.tutar = Number(veri.tutar);
 
@@ -387,8 +381,7 @@ document.getElementById("hareket-form").addEventListener("submit", async (e) => 
 
 document.getElementById("hareket-liste").addEventListener("click", async (e) => {
   const buton = e.target.closest("button");
-  if (!buton) return;
-  if (girisGerekli() || !confirm("Bu hareket silinsin mi?")) return;
+  if (!buton || !confirm("Bu hareket silinsin mi?")) return;
   const { error } = await db.from("hareketler").delete().eq("id", buton.dataset.id);
   if (error) return bildir(hataMesaji(error), true);
   bildir("Hareket silindi.");
@@ -436,7 +429,6 @@ document.getElementById("plan-filtre").addEventListener("change", planlarYukle);
 
 document.getElementById("plan-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (girisGerekli()) return;
   const veri = formOku(e.target);
   veri.tutar = Number(veri.tutar);
 
@@ -451,7 +443,7 @@ document.getElementById("plan-form").addEventListener("submit", async (e) => {
 
 document.getElementById("plan-liste").addEventListener("click", async (e) => {
   const buton = e.target.closest("button");
-  if (!buton || girisGerekli()) return;
+  if (!buton) return;
   const id = buton.dataset.id;
 
   if (buton.dataset.islem === "tamamla") {
@@ -492,9 +484,3 @@ async function raporYukle() {
     </tr>`;
   }).join("");
 }
-
-// ---------------- Başlangıç ----------------
-
-// Adreste #rapor gibi bir sayfa adı varsa doğrudan o sayfa açılır
-const ilkSayfa = location.hash.slice(1);
-ortakVerileriYukle().then(() => sayfaAc(sayfaYukleyiciler[ilkSayfa] ? ilkSayfa : "hesaplar"));

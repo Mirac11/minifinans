@@ -15,9 +15,9 @@ Küçük işletmeler için basit bir finans takip uygulaması. Kasa ve banka hes
 
 - Tablolar: kategoriler, hesaplar, cariler, hareketler, planlar
 - View'lar: hesap_bakiyeleri, cari_bakiyeleri, aylik_ozet
-- RLS: herkes okuyabilir, ekleme / güncelleme / silme için giriş gerekir
+- RLS: verileri sadece giriş yapan kullanıcılar görebilir ve değiştirebilir
 
 ## Çalıştırma
 
 1. `database` klasöründeki 01–04 dosyalarını Supabase SQL Editor'da sırayla çalıştırın.
-2. `index.html` dosyasını tarayıcıda açın.
+2. `index.html` dosyasını tarayıcıda açın, "Kayıt Ol" ile hesap açıp giriş yapın.

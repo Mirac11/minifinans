@@ -7,7 +7,23 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="uygulama">
+  <!-- GİRİŞ / KAYIT EKRANI -->
+  <div id="giris-ekrani" class="giris-ekrani">
+    <form id="giris-form" class="form giris-kart">
+      <div class="logo"><span class="logo-isaret">₺</span> Mini Finans</div>
+      <p class="aciklama-yazi">Devam etmek için giriş yapın ya da yeni hesap açın.</p>
+      <label>E-posta <input type="email" name="eposta" required autocomplete="email"></label>
+      <label>Şifre <input type="password" name="sifre" required minlength="6" autocomplete="current-password"></label>
+      <div class="form-butonlar">
+        <button type="submit" class="btn btn-ana" value="giris">Giriş Yap</button>
+        <button type="submit" class="btn" value="kayit">Kayıt Ol</button>
+      </div>
+      <p id="giris-mesaj" class="mesaj"></p>
+    </form>
+  </div>
+
+  <!-- UYGULAMA (giriş yapınca görünür) -->
+  <div id="uygulama" class="uygulama" hidden>
     <aside class="yan-menu">
       <div class="logo"><span class="logo-isaret">₺</span> Mini Finans</div>
       <nav>
@@ -18,9 +34,8 @@
         <button class="menu-oge" data-sayfa="rapor">Aylık Rapor</button>
       </nav>
       <div class="kullanici">
-        <span id="kullanici-eposta">Giriş yapılmadı</span>
-        <button id="giris-ac" class="btn btn-ince">Giriş Yap / Kayıt Ol</button>
-        <button id="cikis" class="btn btn-ince" hidden>Çıkış</button>
+        <span id="kullanici-eposta"></span>
+        <button id="cikis" class="btn btn-ince">Çıkış</button>
       </div>
     </aside>
 
@@ -148,22 +163,6 @@
 
     </main>
   </div>
-
-  <!-- Giriş / kayıt penceresi -->
-  <dialog id="giris-dialog">
-    <form id="giris-form" class="form">
-      <h2>Giriş Yap</h2>
-      <p class="aciklama-yazi">Verileri herkes görebilir. Ekleme, düzenleme ve silme için giriş gerekir.</p>
-      <label>E-posta <input type="email" name="eposta" required autocomplete="email"></label>
-      <label>Şifre <input type="password" name="sifre" required minlength="6" autocomplete="current-password"></label>
-      <div class="form-butonlar">
-        <button type="submit" class="btn btn-ana" value="giris">Giriş Yap</button>
-        <button type="submit" class="btn" value="kayit">Kayıt Ol</button>
-        <button type="button" class="btn btn-ince" id="giris-kapat">Vazgeç</button>
-      </div>
-      <p id="giris-mesaj" class="mesaj"></p>
-    </form>
-  </dialog>
 
   <div id="bildirim" class="bildirim" hidden></div>
 

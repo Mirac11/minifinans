@@ -50,4 +50,5 @@ select
 from hareketler
 group by date_trunc('month', tarih);
 
-grant select on hesap_bakiyeleri, cari_bakiyeleri, aylik_ozet to anon, authenticated;
+revoke all on hesap_bakiyeleri, cari_bakiyeleri, aylik_ozet from anon;
+grant select on hesap_bakiyeleri, cari_bakiyeleri, aylik_ozet to authenticated;
