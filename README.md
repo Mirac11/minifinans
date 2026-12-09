@@ -2,6 +2,7 @@
 
 Küçük işletmeler için basit bir finans takip uygulaması. Kasa ve banka hesapları, para giriş/çıkışları, müşteri ve tedarikçiler (cariler) ile ödeme/tahsilat planı tutulur.
 
+- Canlı: https://minifinans-murex.vercel.app
 - Veritabanı: Supabase (PostgreSQL)
 - Arayüz: HTML, CSS, JavaScript
 
