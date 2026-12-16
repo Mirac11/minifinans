@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mini Finans</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- GİRİŞ / KAYIT EKRANI -->
   <div id="giris-ekrani" class="giris-ekrani">
     <form id="giris-form" class="form giris-kart">
-      <div class="logo"><span class="logo-isaret">₺</span> Mini Finans</div>
+      <div class="logo"><img src="logo.svg" alt="Türkoğlu Türkkal"> Mini Finans</div>
       <p class="aciklama-yazi">Devam etmek için giriş yapın ya da yeni hesap açın.</p>
       <label>E-posta <input type="email" name="eposta" required autocomplete="email"></label>
       <label>Şifre <input type="password" name="sifre" required minlength="6" autocomplete="current-password"></label>
@@ -25,7 +26,7 @@
   <!-- UYGULAMA (giriş yapınca görünür) -->
   <div id="uygulama" class="uygulama" hidden>
     <aside class="yan-menu">
-      <div class="logo"><span class="logo-isaret">₺</span> Mini Finans</div>
+      <div class="logo"><img src="logo-acik.svg" alt="Türkoğlu Türkkal"> Mini Finans</div>
       <nav>
         <button class="menu-oge aktif" data-sayfa="hesaplar">Hesaplar</button>
         <button class="menu-oge" data-sayfa="cariler">Cariler</button>
