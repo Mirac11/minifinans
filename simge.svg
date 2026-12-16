@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mini Finans">
+  <rect width="64" height="64" rx="15" fill="#0f766e"/>
+  <path d="M14 47V29L27 41L46 20V47" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="19" r="7.5" fill="#fbbf24" stroke="#0f766e" stroke-width="3"/>
+</svg>

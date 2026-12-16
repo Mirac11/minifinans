@@ -25,8 +25,8 @@ body {
 h1 { font-size: 22px; margin: 0 0 18px; }
 h2 { font-size: 17px; margin: 0; }
 
-.logo { font-size: 15px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.logo img { display: block; width: 100%; max-width: 280px; height: auto; }
+.logo { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.logo img { display: block; width: 34px; height: 34px; }
 
 /* ---------- Butonlar ve formlar ---------- */
 .btn {
@@ -125,7 +125,6 @@ td.bos { text-align: center; color: var(--soluk); padding: 20px; }
 @media (max-width: 800px) {
   .uygulama { flex-direction: column; }
   .yan-menu { width: auto; padding: 12px 16px; gap: 10px; }
-  .yan-menu .logo img { max-width: 200px; }
   .yan-menu nav { flex-direction: row; flex-wrap: wrap; }
   .kullanici { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .icerik { padding: 16px; }
